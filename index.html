@@ -1041,13 +1041,13 @@
   <!-- MARQUEE -->
   <div class="marquee-section">
     <div class="marquee-track" id="marquee">
-      <span class="marquee-item">Free Shipping Over $150</span>
+      <span class="marquee-item">Free Shipping Over 150 E.P</span>
       <span class="marquee-item">Luxury Ready-to-Wear</span>
       <span class="marquee-item">Exclusive Designs</span>
       <span class="marquee-item">Premium Fabrics</span>
       <span class="marquee-item">Secure Checkout</span>
       <span class="marquee-item">Track Your Order</span>
-      <span class="marquee-item">Free Shipping Over $150</span>
+      <span class="marquee-item">Free Shipping Over 150 E.P</span>
       <span class="marquee-item">Luxury Ready-to-Wear</span>
       <span class="marquee-item">Exclusive Designs</span>
       <span class="marquee-item">Premium Fabrics</span>
@@ -1222,7 +1222,7 @@
           <div class="admin-stat-label">Total Orders</div>
         </div>
         <div class="admin-stat-card">
-          <div class="admin-stat-num" id="totalRevenueNum">$0</div>
+          <div class="admin-stat-num" id="totalRevenueNum">E.P0</div>
           <div class="admin-stat-label">Total Revenue</div>
         </div>
         <div class="admin-stat-card">
@@ -1261,7 +1261,7 @@
   <div class="cart-footer">
     <div class="cart-total">
       <div class="cart-total-label">Total</div>
-      <div class="cart-total-amount" id="cartTotal">$0</div>
+      <div class="cart-total-amount" id="cartTotal">E.P0</div>
     </div>
     <button class="btn-primary" style="width:100%" onclick="openCheckout()">Proceed to Checkout</button>
   </div>
@@ -1475,7 +1475,7 @@ function productCardHTML(p, showOverlay=true) {
       <div class="product-info">
         <div class="product-category">${p.category}</div>
         <div class="product-name">${p.name}</div>
-        <div class="product-price"><strong>$${p.price.toLocaleString()}</strong></div>
+        <div class="product-price"><strong>E.P${p.price.toLocaleString()}</strong></div>
       </div>
     </div>`;
 }
@@ -1548,7 +1548,7 @@ function updateCartUI() {
   const countEl = document.getElementById('cartCount');
   countEl.textContent = count;
   countEl.classList.toggle('show', count > 0);
-  document.getElementById('cartTotal').textContent = '$' + total.toLocaleString();
+  document.getElementById('cartTotal').textContent = 'E.P' + total.toLocaleString();
   const itemsEl = document.getElementById('cartItems');
   if (!cart.length) {
     itemsEl.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Discover our collection.</div>';
@@ -1618,7 +1618,7 @@ function sendEmailNotification(order) {
     customer_email: order.email,
     address: order.address,
     items: order.items,
-    total: '$' + order.total.toLocaleString(),
+    total: 'E.P' + order.total.toLocaleString(),
     order_date: order.date,
   }).then(() => console.log('✅ Email sent')).catch(e => console.error('❌ Email error:', e));
 }
@@ -1638,7 +1638,7 @@ async function placeOrder() {
 
   const orderId = 'USW-' + Date.now().toString().slice(-6);
   const total   = cart.reduce((s,x) => s + x.price * x.qty, 0);
-  const itemsLines = cart.map(x => `• ${x.name} ×${x.qty} — $${(x.price*x.qty).toLocaleString()}`).join('\n');
+  const itemsLines = cart.map(x => `• ${x.name} ×${x.qty} — E.P${(x.price*x.qty).toLocaleString()}`).join('\n');
 
   const order = {
     id: orderId,
