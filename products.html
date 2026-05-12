@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>US WEAR LUXURY | Shop All</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="logo" href="index.html">US <span>WEAR</span> LUXURY</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="nav-active">Shop All</a></li>
+      <li><a href="tracking.html">Track Order</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="cart-btn" onclick="toggleCart()">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <div class="cart-count" id="cartCount">0</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════ SHOP PAGE ══════════ -->
+  <div id="page-shop" style="padding-top: 100px;">
+    <section id="shop">
+      <div class="section-eyebrow">Curated Collection</div>
+      <h2 class="section-title">Shop <em>All</em></h2>
+      
+      <!-- SEARCH & FILTER -->
+      <div class="shop-controls">
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
+          <button class="search-btn" onclick="searchProducts()">Search</button>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="filter-btn" onclick="filterByCategory('')">All</button>
+          <button class="filter-btn" onclick="filterByCategory('Women')">Women</button>
+          <button class="filter-btn" onclick="filterByCategory('Men')">Men</button>
+          <button class="filter-btn" onclick="filterByCategory('Accessories')">Accessories</button>
+          <button class="filter-btn" onclick="filterByCategory('Outerwear')">Outerwear</button>
+        </div>
+      </div>
+
+      <!-- PRODUCTS GRID -->
+      <div id="shopGrid" class="products-grid"></div>
+    </section>
+  </div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <div class="cart-title">Your Cart</div>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">Your cart is empty.<br>Discover our collection.</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <div class="cart-total-label">Total</div>
+        <div class="cart-total-amount" id="cartTotal">E.P0</div>
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <button class="close-btn" style="float:right" onclick="closeModal('checkoutModal')">✕</button>
+      <div class="modal-title">Checkout</div>
+      <div class="modal-sub">Complete your order</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" id="firstName" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" id="lastName" placeholder="Doe">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" id="checkoutEmail" placeholder="john@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-input" id="checkoutPhone" placeholder="+1 555 000 0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Address</label>
+        <input class="form-input" id="checkoutAddress" placeholder="123 Main Street, City, Country">
+      </div>
+      <div style="margin-top:32px">
+        <button class="btn-primary" style="width:100%" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="success-modal">
+        <div class="success-icon">✦</div>
+        <div class="success-title">Order Confirmed</div>
+        <div class="success-msg">Thank you for your purchase. Your order has been placed successfully.</div>
+        <div class="order-id-display" id="successOrderId"></div>
+        <div class="success-msg" style="font-size:14px">Save your order ID to track your shipment.</div>
+        <button class="btn-primary" style="margin-top:32px" onclick="closeModal('successModal');window.location.href='tracking.html'">Track My Order</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">US WEAR LUXURY</div>
+        <p class="footer-desc">A luxury fashion brand defining contemporary minimalism. Discover elevated pieces designed with quiet confidence and deliberate intent.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Shop All</a></li>
+          <li><a onclick="toggleCart()">Cart</a></li>
+          <li><a href="tracking.html">Track Order</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Collections</div>
+        <ul class="footer-links">
+          <li><a href="products.html?category=Women">Women</a></li>
+          <li><a href="products.html?category=Men">Men</a></li>
+          <li><a href="products.html?category=Accessories">Accessories</a></li>
+          <li><a href="products.html?category=Outerwear">Outerwear</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a>Terms of Service</a></li>
+          <li><a>Privacy Policy</a></li>
+          <li><a>Returns & Exchanges</a></li>
+          <li><a>Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 US WEAR LUXURY. All rights reserved.</div>
+      <div class="footer-copy">Crafted with intention.</div>
+    </div>
+  </footer>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
